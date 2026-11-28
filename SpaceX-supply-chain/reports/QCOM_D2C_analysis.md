@@ -55,3 +55,18 @@ NTN's **defensive value** (protecting $26.5B handset design wins) may be worth m
 **Score 55/100 in SpaceX framework** — confirmed involvement, large TAM, but open standard erodes moat over time, and NTN is 4-6% of future revenue, not transformative for a $183B company.
 
 **Watch for:** First X105 phones (late 2026), Starlink Mobile commercial launch pricing, Apple modem NTN roadmap, MediaTek NTN timeline.
+
+---
+
+## Recent Updates (July 2026)
+**Market snapshot (Bloomberg, Jul 2026):** ~$176.25 | mkt cap ~$186B | YTD +3%, 1Y +9% | PE ~19x (cheap large-cap) | GM 55%, OM 28% | Consensus PT $223.69, rec 3.69/45.
+
+**Developments (Apr-Jul 2026):**
+- **X105 5G Modem-RF unveiled at MWC 2026 (March):** world's first Release-19-ready modem with **integrated NR-NTN satellite support (voice/video/data)** and quad-band GNSS; positioned as a standards-based, scalable alternative to proprietary direct-to-cell.
+- **Devices ship in 2H 2026, aligning with SpaceX/Starlink's planned 2027 V2 D2C rollout** — the X105 becomes the native NTN path in flagship phones.
+
+**SpaceX relationship:** UNCHANGED / reinforced — CONFIRMED; the X105 NR-NTN modem makes standards-based Starlink direct-to-cell native in premium handsets by 2027. Value is defensive-moat optionality (base case ~$1.6-1.9B by 2028) more than near-term revenue.
+
+**Verdict:** HOLD reaffirmed — the D2C/NTN thesis is on schedule with the X105; attractive as cheap (19x PE) large-cap optionality on satellite-to-phone connectivity.
+
+*Sources: Qualcomm X105 announcements (Qualcomm/MWC 2026, PhoneArena, Fierce Network, 2026-03/06), Bloomberg reference data.*

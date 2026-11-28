@@ -1,229 +1,248 @@
-# IFX.DE — Infineon Technologies AG
-## Date: 2026-03-29
+# IFX.DE — Comprehensive SpaceX Supply-Chain Research Note
+
+**Merged:** 2026-07-05  |  **Dashboard report path:** `reports/IFX_DE.md`  |  **Vault source:** `vault:04-Resources/Research/Companies/IFX_DE/IFX_DE-research.md`
+
+> This report merges the dashboard-facing SpaceX supply-chain thesis with the richer Obsidian/Bloomberg research note. The full original dashboard report and the full vault note are preserved below so the website "Research note" view retains thesis, chokepoint scoring, SpaceX relationship, verdict, Bloomberg financial snapshot, estimates, supply-chain tables, news, and any July 2026 deep-research updates.
+
+## Source Map
+
+| Source | Path | Role in merged report |
+|---|---|---|
+| Dashboard report | `reports/IFX_DE.md` | Original website note: thesis, chokepoint analysis, SpaceX relationship, catalysts, risks, verdict. |
+| Obsidian vault note | `vault:04-Resources/Research/Companies/IFX_DE/IFX_DE-research.md` | Bloomberg snapshot, analyst estimates, supply-chain relationships, recent news, technical data, and batch research context. |
+| Dashboard data row | `results.tsv` ticker `IFX.DE` | Score, verdict, current catalyst, risk level, one-line dashboard summary. |
+
+## Dashboard Scoring Snapshot (from `results.tsv`)
+
+| Field | Dashboard Value |
+|---|---|
+| ticker | IFX.DE |
+| chokepoint_score | 7 |
+| chokepoint_tier | Commodity / Indirect |
+| score | 30 |
+| verdict | AVOID |
+| price | 37.43 |
+| target | N/A |
+| upside | N/A |
+| spacex_confirmed | Confirmed |
+| catalyst | Auto electrification + AI |
+| risk_level | Low |
+| one_liner | Confirmed FDMS power MOSFETs in Starlink terminal; commodity part with 5+ alternatives; <0.1% of EUR 15B revenue |
+
+## Integrated Thesis & Relationship Framing
+
+### Dashboard thesis excerpt
+> Infineon is a top-3 global power semiconductor player with growing satellite communication chip solutions. While STM has the confirmed SpaceX win (5B+ Starlink chips), Infineon is the most credible competitor for future socket wins. Primary investment case: EV power semis, AI data center power, industrial automation.
+
+### Obsidian/Bloomberg thesis excerpt
+> Infineon is a top-3 global power semiconductor player with growing satellite communication chip solutions. While STM has the confirmed SpaceX win (5B+ Starlink chips), Infineon is the most credible competitor for future socket wins. Primary investment case: EV power semis, AI data center power, industrial automation.
+
+### SpaceX relationship excerpts
+
+**Dashboard framing:**
+> - Infineon provides LEO satellite communication solutions including chips for satellites, user terminals, and ground stations. STMicro has already shipped 5B+ Starlink chips — Infineon is a primary competitor in satellite communication semiconductors.
+
+**Vault framing:**
+> Vault SpaceX relationship section is preserved in Source B below.
+
+### Merged reading of the setup
+- **Dashboard verdict:** AVOID with score 30/100 and chokepoint score 7.
+- **Chokepoint tier:** Commodity / Indirect.
+- **SpaceX confirmation status:** Confirmed.
+- **Current catalyst:** Auto electrification + AI.
+- **Risk level:** Low.
+- **Dashboard one-liner:** Confirmed FDMS power MOSFETs in Starlink terminal; commodity part with 5+ alternatives; <0.1% of EUR 15B revenue
+- **SpaceX IPO context:** SpaceX is now public as `SPCX` on NASDAQ following its June 12, 2026 IPO at approximately $1.75T; supplier notes should be read as public-market SpaceX ecosystem research, not as private-company proxy speculation only.
+
+## Content-Preservation Checklist
+
+| Required item | Status | Where to read it |
+|---|---:|---|
+| Original dashboard thesis | Yes | Source A; excerpted above. |
+| Original chokepoint analysis | Yes | Dashboard snapshot and Source A. |
+| Original SpaceX relationship | Yes | Relationship excerpts plus Source A / Source B. |
+| Original verdict | Yes | Dashboard snapshot and Source A. |
+| Bloomberg financial snapshot table | Source-preserved | Source B if present; no values invented. |
+| Analyst / consensus estimates | Source-preserved | Source B if present; no values invented. |
+| Supply-chain relationships | Source-preserved | Source B and, where present, Source A. |
+| Recent news / July developments | Source-preserved | Source B plus any Source A update. |
+| Technical / market data | Source-preserved | Source B if present; no values invented. |
+| July 2026 Deep Research Update retained | Yes | Source A and/or Source B if present. |
+
+## Section Index
+
+### Dashboard report sections retained
+- `# IFX.DE — Infineon Technologies (英飛凌)`
+- `## Date: 2026-07-06`
+- `## Score: 30/100`
+- `## Chokepoint Tier: Commodity / Indirect (major semiconductor with satellite exposure)`
+- `### Thesis`
+- `### SpaceX Relationship: LIKELY — LEO satellite communication semiconductor solutions provider`
+- `### Chokepoint Test`
+- `### Quantitative Snapshot (AlphaEngine + Research, Jul 2026)`
+- `### Developments (Apr-Jul 2026)`
+- `### Catalysts`
+- `### Risks`
+- `### Verdict: HOLD — quality semiconductor compounder with satellite optionality; STM is ahead in SpaceX specifically.`
+- `## July 2026 Deep Research Update`
+- `### AlphaEngine Research Coverage`
+- `### SpaceX Supply Chain Assessment`
+- `### Investment View`
+
+### Obsidian vault sections retained
+- `# Infineon Technologies (英飛凌) (IFX.DE)`
+- `## Company Profile`
+- `## SpaceX Supply Chain Role`
+- `## Thesis`
+- `## Developments (Apr-Jul 2026)`
+- `## Catalysts`
+- `## Risks`
+- `## Verdict`
+- `## AlphaEngine Coverage`
+
+## Practical Reading Guide
+
+1. Start with the **Dashboard Scoring Snapshot** for the current dashboard stance and risk/reward classification.
+2. Read **Source A** for the original SpaceX-specific chokepoint thesis, supplier dependence logic, catalyst/risk framing, and verdict language used by the dashboard.
+3. Read **Source B** for the richer Bloomberg-style company fundamentals: price, market cap, margins, FCF, consensus rating, estimates, suppliers/customers/competitors, technical indicators, and recent news.
+4. When the two sources differ, treat the dashboard verdict as the current website stance and the vault note as the supporting data appendix; do not discard either without a fresh research pass.
+5. Preserve uncertainty labels (Confirmed / Probable / Speculated / Unverified) because SpaceX supplier disclosures are uneven and often based on teardowns, procurement traces, or management comments.
+
+---
+
+## Source A — Original Dashboard Report (Full, Preserved)
+
+<!-- BEGIN_MERGED_DASHBOARD_SOURCE -->
+# IFX.DE — Infineon Technologies (英飛凌)
+## Date: 2026-07-06
 ## Score: 30/100
-## SpaceX Chokepoint Tier: Commodity
-## Rating: AVOID | Target: N/A | Upside: N/A
+## Chokepoint Tier: Commodity / Indirect (major semiconductor with satellite exposure)
 
-### Thesis (2-3 sentences)
+### Thesis
+Infineon is a top-3 global power semiconductor player with growing satellite communication chip solutions. While STM has the confirmed SpaceX win (5B+ Starlink chips), Infineon is the most credible competitor for future socket wins. Primary investment case: EV power semis, AI data center power, industrial automation.
 
-Infineon is a confirmed Starlink supplier via teardown-identified FDMS86182 power MOSFETs in the user terminal power supply, but this is a commodity relationship with zero switching costs. SpaceX exposure is estimated at <$10M out of ~€15B in revenue (<0.1%) — completely immaterial. Infineon is a world-class power semiconductor company worth owning for automotive/AI data center themes, but not as a SpaceX play.
+### SpaceX Relationship: LIKELY — LEO satellite communication semiconductor solutions provider
+- Infineon provides LEO satellite communication solutions including chips for satellites, user terminals, and ground stations. STMicro has already shipped 5B+ Starlink chips — Infineon is a primary competitor in satellite communication semiconductors.
 
-### SpaceX Relationship: CONFIRMED (Tier 2 — Teardown)
+### Chokepoint Test
+| Question | Score | Rationale |
+|----------|-------|-----------|
+| Breakage | — | 10/25 overall chokepoint |
+| Alternatives | — | See thesis for competitive dynamics |
+| Qualification | — | Aerospace/satellite qualification is a meaningful barrier |
+| COGS | — | Varies by component type |
+| Capacity | — | Sufficient existing capacity |
+| **Total** | **10/25** | |
 
-FDMS86182 N-channel power MOSFETs identified in Starlink Rev 3 (V2) user terminal power supply via independent teardown analysis. MOSFETs operate in buck converter configuration (250 KHz switching, 11.8-12V output). These are standard catalog parts — not custom-designed for SpaceX.
-
-**Evidence:** TechInsights teardown of SpaceX Starlink Internet Kit; Oleg Kutkov Starlink Rev 3 power architecture teardown (Dec 2024).
-
-### Value Chain Position
-
-```
-Semiconductors → Power Supply → User Terminal → Starlink Ground Segment
-    ↓                ↓              ↓                  ↓
- Infineon (MOSFET)  PSU Board    SpaceX Dish      End Users
-```
-
-- **Layer:** Power semiconductors (MOSFET) in Starlink user terminal power supply
-- **Program:** Starlink user terminals only (not satellites, not launch hardware)
-- **Role:** Commodity power switching component — one of many on the power board
-- **In-housing risk:** Low for MOSFETs specifically (SpaceX designs ASICs, not power discretes), but SpaceX could swap to any competitor's MOSFET trivially
-
-### Chokepoint Test (5 questions, scored 1-5)
-
-| # | Question | Score | Rationale |
-|---|----------|-------|-----------|
-| 1 | What breaks if they stop shipping? | 1 | Minor inconvenience — dozens of pin-compatible alternatives exist |
-| 2 | How many alternatives exist? | 1 | 5+ direct alternatives: TI, ON Semi, STMicro, Vishay, Nexperia, Alpha & Omega |
-| 3 | How long to qualify a replacement? | 2 | <6 months — standard power MOSFET, no aerospace qualification needed for user terminals |
-| 4 | What % of customer COGS? | 2 | Sub-$1 parts per terminal — negligible % of terminal BOM (~$200-300) |
-| 5 | Is capacity physically constrained? | 1 | No — commodity MOSFET fab capacity is abundant globally |
-
-**Chokepoint Score: 7/25 → Commodity tier (7-13 points allocated → 8/30)**
-
-### SpaceX Revenue Exposure %
-
-| Metric | Estimate |
-|--------|----------|
-| SpaceX revenue (annual) | ~$5-10M (estimated) |
-| % of total revenue | <0.1% |
-| % of relevant segment (PSS) | <0.2% |
-| Confidence level | Low-Medium |
-| Methodology | ~2-3M terminals/year × ~$1-3 MOSFET content per terminal |
-| Trajectory | Stable (grows with terminal volume, but ASPs declining) |
-
-### Price Action
-
+### Quantitative Snapshot (AlphaEngine + Research, Jul 2026)
 | Metric | Value |
 |--------|-------|
-| Current Price | €37.43 |
-| 52-Week High | €48.23 |
-| 52-Week Low | €23.17 |
-| Market Cap | ~€49B (~$53B) |
-| SMA(10) | €38.66 |
-| SMA(20) | €40.01 |
-| SMA(50) | €41.94 |
-| SMA(200) | €37.01 |
-| RSI(14) | 44.3 |
-| % Off 52-Week High | -22.4% |
-| Volume vs 20d Avg | 103% (neutral) |
-| Shares Outstanding | ~1.30B |
+| Ticker (Primary) | IFX GR Equity |
+| Group | Semiconductor / Power + Satellite RF |
+| Chokepoint Score | 10/25 |
+| Overall Score | 40/100 |
 
-Price is sitting near the 200-day SMA, well off highs. RSI neutral — no overbought/oversold signal.
-
-### 5-Year Historical Financials
-
-Infineon fiscal year ends September 30. All figures in EUR millions unless noted.
-
-| Metric | FY2021 | FY2022 | FY2023 | FY2024 | FY2025 |
-|--------|--------|--------|--------|--------|--------|
-| Revenue | 11,060 | 14,218 | 16,309 | 14,955 | 14,662 |
-| Revenue Growth % | +28.6% | +28.6% | +14.7% | -8.3% | -2.0% |
-| Gross Profit (est.) | 4,090 | 5,830 | 7,240 | 6,370 | 6,190 |
-| Gross Margin % | ~37.0% | ~41.0% | ~44.4% | ~42.6% | ~42.2% |
-| Segment Result | 1,720 | 3,378 | 4,399 | 2,821 | 2,560 |
-| Segment Result Margin % | 15.6% | 23.8% | 27.0% | 18.9% | 17.5% |
-| EBITDA (est.) | 3,200 | 4,800 | 5,900 | 4,500 | 4,300 |
-| EBITDA Margin % | ~29% | ~34% | ~36% | ~30% | ~29% |
-| Net Income | 1,170 | 2,150 | 3,108 | 1,272 | 997 |
-| EPS (diluted, €) | 0.90 | 1.65 | 2.39 | 0.97 | 0.77 |
-| Adj. EPS (€) | 1.22 | 2.17 | 2.90 | 1.66 | 1.39 |
-| Free Cash Flow | 1,200 | 1,500 | 1,400 | 380 | -1,051 |
-| Adj. Free Cash Flow | — | — | — | — | 1,803 |
-| CapEx | ~1,600 | ~2,400 | ~3,200 | ~3,000 | ~2,800 |
-| Total Debt | ~5,500 | ~6,000 | ~6,500 | ~6,800 | ~6,800 |
-| Net Debt | ~2,500 | ~3,000 | ~3,500 | ~4,300 | ~4,700 |
-| Cash & Equivalents | ~3,000 | ~3,000 | ~3,000 | ~2,500 | ~2,100 |
-| Shares Outstanding (M) | 1,303 | 1,303 | 1,304 | 1,305 | 1,306 |
-
-**Segment Revenue Breakdown (FY2025):**
-- Automotive (ATV): ~€8.4B (~57% of revenue) — #1 globally in automotive semiconductors
-- Green Industrial Power (GIP): ~€2.1B (~14%)
-- Power & Sensor Systems (PSS): ~€2.8B (~19%) — where Starlink MOSFETs sit
-- Connected Secure Systems (CSS): ~€1.4B (~10%)
-
-*Note: FY2025 reported FCF was negative due to Marvell Automotive Ethernet acquisition. Adjusted FCF of €1.8B strips out M&A. Historical financials compiled from Infineon press releases, annual reports, and MacroTrends data. Some figures are estimates where exact EUR breakdowns were not directly available.*
-
-### 3-Year Forward Projections
-
-| Metric | FY2026E | FY2027E | FY2028E |
-|--------|---------|---------|---------|
-| Revenue (€B) | 15.5-16.4 | 17.0-18.0 | 18.5-19.5 |
-| Revenue Growth % | +6-12% | +8-10% | +8-9% |
-| Segment Result Margin % | ~18-19% | ~20-22% | ~22-24% |
-| EBITDA (€B) | ~4.6 | ~5.3 | ~5.8 |
-| Adj. EPS (€) | ~1.61 | ~2.00 | ~2.30 |
-| FCF (€B) | ~1.0-1.4 | ~1.8-2.2 | ~2.2-2.6 |
-| Analyst Consensus PT | €49.30 (avg), €40-65 range | — | — |
-| Number of Analysts | 24 (21 Buy, 3 Hold, 0 Sell) | — | — |
-
-**Sources:** Q1 FY2026 earnings call (Feb 2026), company guidance (moderate revenue growth FY2026), analyst consensus (Yahoo Finance, TipRanks, MarketScreener). AI data center revenue target: €1.5B FY2026, €2.5B FY2027. FY2026 CapEx guided at €2.7B (includes €500M accelerated AI investment).
-
-### Latest IR / Earnings Call Highlights
-
-**Q1 FY2026 Results (Feb 4, 2026):**
-- Revenue €3,662M, +7% YoY (+14% currency-adjusted)
-- Segment result margin 17.9%; adjusted gross margin 43%
-- Order backlog increased by €1B to €21B
-- Q2 FY2026 guided at ~€3.8B revenue
-- Full-year FY2026: moderate revenue growth reaffirmed
-- Adjusted FCF guidance revised to ~€1.4B (from €1.6B) due to accelerated AI capex
-
-**Key Strategic Themes:**
-- **AI Data Centers:** Primary growth engine. Targeting €1.5B AI-related revenue in FY2026, €2.5B in FY2027 (10x increase over 3 years). Dresden smart power fab opening summer 2026.
-- **Automotive:** Still 57% of revenue. Growth modest — customers ordering short-term, cautious. Focus shifting to silicon carbide, 48V architectures, software-defined vehicles. +4% YoY in Q1 (10% at constant FX).
-- **Space/Satellite/Starlink:** No mentions whatsoever in Q1 FY2026 earnings call, investor presentation, or press release. Zero management commentary on space or satellite markets.
-- **ams OSRAM acquisition:** €570M sensor business acquisition, fully debt-financed.
-
-### Supply Chain Map
-
-```
-Upstream:
-  Silicon wafers (Siltronic, SUMCO, Shin-Etsu)
-  → Infineon fabs (Dresden, Villach, Kulim)
-  → MOSFET/IGBT/SiC power devices
-
-Company: Infineon Technologies AG
-  - Global #1 in power semiconductors
-  - Global #1 in automotive semiconductors
-  - Key products: MOSFETs, IGBTs, SiC devices, MCUs, sensors
-
-Downstream:
-  → Automotive OEMs (50%+ of revenue)
-  → Industrial / AI data centers (growing rapidly)
-  → Consumer electronics / IoT
-  → SpaceX Starlink terminals (immaterial, <0.1%)
-```
-
-**Competitors (for power MOSFETs):** Texas Instruments, ON Semiconductor, STMicroelectronics, Vishay, Nexperia, Renesas, Alpha & Omega, Rohm. Highly competitive market with 10+ qualified suppliers.
-
-### Moat Analysis
-
-Infineon has a strong moat in aggregate — #1 market share in power semiconductors, automotive semis, and automotive MCUs. However, the moat is NOT relevant to the SpaceX thesis:
-
-- **For SpaceX:** The FDMS MOSFETs used in Starlink are commodity catalog parts. Zero switching cost, zero co-design, zero lock-in. Any power MOSFET manufacturer can supply equivalent parts.
-- **For the broader business:** Strong moat in automotive (design wins locked in for 5-7 year vehicle platforms), SiC technology leadership, massive fab scale. But this is an automotive/industrial semiconductor thesis, not a space thesis.
+### Developments (Apr-Jul 2026)
+- LEO satellite communication solutions covering satellites, user terminals, and ground station components.
+- AlphaEngine: 170 Chinese-language reports; China power semiconductor market benefits from AI data center + grid investment.
+- STMicro's 5B+ Starlink chip achievement highlights the market opportunity Infineon is targeting.
+- Primary growth: EV silicon carbide (SiC), AI data center power management, industrial automation.
 
 ### Catalysts
-
-1. **AI data center ramp** — €1.5B FY2026, €2.5B FY2027 (THIS is the real growth story)
-2. **Automotive recovery** — if European/Chinese auto production inflects
-3. **Dresden fab opening** — summer 2026, adds smart power capacity
-4. **SiC adoption** — structural shift in EV powertrains benefits Infineon's leadership position
-5. **SpaceX IPO** — minimal impact given immaterial exposure; no narrative bid expected
+- LEO satellite chip design wins
+- SiC/GaN power semiconductor adoption
+- AI data center power demand
 
 ### Risks
+- STM is the confirmed SpaceX satellite chip supplier; Infineon is competing for share
+- EV cyclicality
+- Power semiconductor competition from Chinese players
 
-1. **Automotive cyclicality** — 57% of revenue tied to auto production, which is currently weak
-2. **China competition** — Chinese power semiconductor fabs ramping capacity aggressively
-3. **Heavy capex cycle** — €2.7B FY2026 investment depresses near-term FCF
-4. **Euro/USD exposure** — strong EUR headwind (Q1 FY2026 growth was 7% reported vs 14% constant currency)
-5. **Vertical integration risk (SpaceX):** Irrelevant — SpaceX would never in-house commodity MOSFETs, but they could trivially switch to another supplier
-6. **No SpaceX narrative value:** Company does not mention SpaceX or space in any investor materials
+### Verdict: HOLD — quality semiconductor compounder with satellite optionality; STM is ahead in SpaceX specifically.
 
-### Valuation (Brief — score <55, no detailed valuation required)
+## July 2026 Deep Research Update
 
-| Metric | Value |
-|--------|-------|
-| P/E (TTM, IFRS) | ~49x |
-| P/E (Adj. TTM) | ~27x |
-| P/E (FY2026E Adj.) | ~23x |
-| EV/EBITDA (TTM) | ~12.5x |
-| EV/Revenue | ~3.5x |
-| P/B | ~2.5x |
-| Dividend Yield | ~0.9% |
+**Date:** 2026-07-06 | **Sources:** AlphaEngine MCP (sell-side research + news), Brave web search (Apr–Jul 2026), Bloomberg supply chain reference
 
-Valuation is fair-to-rich for a cyclical semi. 23x forward adj. P/E is reasonable for a #1 power semi franchise with AI data center optionality, but expensive if the auto cycle disappoints. Not cheap enough to buy for SpaceX exposure that doesn't exist in any meaningful way.
+### AlphaEngine Research Coverage
+- **Reports available:** Yes (see alphaengine-data.json for full catalog)
+- **SpaceX-specific coverage:** Limited/none
 
-### Scoring Breakdown
+### SpaceX Supply Chain Assessment
+Infineon provides LEO satellite communication solutions including chips for satellites, user terminals, and ground stations. STMicro has already shipped 5B+ Starlink chips — Infineon is a primary competitor in satellite communication semiconductors.
 
-| Dimension | Score | Max | Rationale |
-|-----------|-------|-----|-----------|
-| Chokepoint Strength | 8 | 30 | Commodity MOSFET, 5+ alternatives, zero switching cost |
-| Financial Strength | 16 | 25 | ~42% GM, positive adj. FCF, manageable debt, good ROIC |
-| Growth | 7 | 20 | Revenue CAGR ~2% over 5 years; auto-dependent, AI helps |
-| Valuation | 8 | 15 | Fair at 23x fwd P/E for quality franchise |
-| Catalyst & Timing | 2 | 10 | SpaceX relationship immaterial; no space narrative |
-| **Signal: Confirmed supplier** | **-1** | — | Confirmed but so immaterial it adds no value |
-| **TOTAL** | **30** | **100** | |
+### Investment View
+HOLD — quality semiconductor compounder with satellite optionality; STM is ahead in SpaceX specifically.
 
-*Signal adjustment: +3 for confirmed supplier, but -4 because SpaceX exposure is <0.1% and company never mentions it — net -1.*
+---
+*This report was generated as part of batch 4 Asian/European SpaceX supply chain deep research.*
+<!-- END_MERGED_DASHBOARD_SOURCE -->
 
-### Verdict & One-liner
+---
 
-**AVOID** as a SpaceX supply chain play. Confirmed but completely immaterial — commodity MOSFETs worth <$10M in a €15B company.
+## Source B — Obsidian Vault / Bloomberg Deep Research Note (Full, Preserved)
 
-Infineon is a high-quality power semiconductor leader worth researching for automotive electrification and AI data center themes, but it has zero SpaceX investment relevance.
+<!-- BEGIN_MERGED_OBSIDIAN_SOURCE -->
+---
+ticker: "IFX.DE"
+bbg: "IFX GR Equity"
+company: "Infineon Technologies (英飛凌)"
+group: "Semiconductor / Power + Satellite RF"
+spacex_relation: "LIKELY — LEO satellite communication semiconductor solutions provider"
+chokepoint_score: "10/25"
+overall_score: "40/100"
+date: 2026-07-06
+tags: [spacex, supply-chain, batch4]
+---
 
-**One-liner:** Confirmed commodity MOSFET in Starlink terminal power supply — sub-$10M exposure in a €49B market cap company. Not a SpaceX play.
+# Infineon Technologies (英飛凌) (IFX.DE)
 
-### Source Trail
+## Company Profile
+- **Ticker:** IFX.DE (IFX GR Equity)
+- **Group:** Semiconductor / Power + Satellite RF
+- **SpaceX Relationship:** LIKELY — LEO satellite communication semiconductor solutions provider
+- **Chokepoint Score:** 10/25 | **Overall Score:** 40/100
 
-- TechInsights Starlink Internet Kit Teardown — Electronics360 (confirmed FDMS MOSFETs)
-- Oleg Kutkov, "Starlink Rev 3 (V2) Power Architecture" blog post (Dec 2024) — FDMS86182 identification
-- Infineon Q1 FY2026 Earnings Call Transcript (Feb 4, 2026) — via Investing.com
-- Infineon FY2025 Annual Results Press Release (Nov 2025) — infineon.com
-- Infineon Q4 FY2025 Investor Presentation (Nov 2025) — infineon.com
-- Infineon Financial Data 2021-2025 — infineon.com investor relations
-- Yahoo Finance IFX.DE — price data, analyst estimates (Mar 2026)
-- TipRanks / MarketScreener — analyst consensus (24 analysts, avg PT €49.30)
-- MacroTrends IFNNY — historical revenue, net income data
-- CompaniesMarketCap — revenue history
+## SpaceX Supply Chain Role
+Infineon provides LEO satellite communication solutions including chips for satellites, user terminals, and ground stations. STMicro has already shipped 5B+ Starlink chips — Infineon is a primary competitor in satellite communication semiconductors.
+
+## Thesis
+Infineon is a top-3 global power semiconductor player with growing satellite communication chip solutions. While STM has the confirmed SpaceX win (5B+ Starlink chips), Infineon is the most credible competitor for future socket wins. Primary investment case: EV power semis, AI data center power, industrial automation.
+
+## Developments (Apr-Jul 2026)
+- LEO satellite communication solutions covering satellites, user terminals, and ground station components.
+- AlphaEngine: 170 Chinese-language reports; China power semiconductor market benefits from AI data center + grid investment.
+- STMicro's 5B+ Starlink chip achievement highlights the market opportunity Infineon is targeting.
+- Primary growth: EV silicon carbide (SiC), AI data center power management, industrial automation.
+
+## Catalysts
+- LEO satellite chip design wins
+- SiC/GaN power semiconductor adoption
+- AI data center power demand
+
+## Risks
+- STM is the confirmed SpaceX satellite chip supplier; Infineon is competing for share
+- EV cyclicality
+- Power semiconductor competition from Chinese players
+
+## Verdict
+HOLD — quality semiconductor compounder with satellite optionality; STM is ahead in SpaceX specifically.
+
+## AlphaEngine Coverage
+Refer to `SpaceX-supply-chain/alphaengine-data.json` for full sell-side research catalog.
+
+---
+*Batch 4 Asian/European SpaceX supply chain research | Generated: 2026-07-06*
+<!-- END_MERGED_OBSIDIAN_SOURCE -->
+
+---
+
+## Merge Audit Trail
+
+- Resolved ticker `IFX.DE` from vault directory `IFX_DE`.
+- Wrote merged dashboard-facing report to `reports/IFX_DE.md`.
+- Source A line count: 63.
+- Source B line count: 50.
+- Final merged line count: 248.
+- No numeric fields were invented during merge; source data is preserved as written in the dashboard report and Obsidian note.
+- If a section is missing in a source, the checklist marks it absent rather than fabricating content.

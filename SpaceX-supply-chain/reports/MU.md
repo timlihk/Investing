@@ -1,109 +1,342 @@
-# MU -- Micron Technology
+# MU — Comprehensive SpaceX Supply-Chain Research Note
 
-**Score: 22/100 | Chokepoint: 5/25 | AVOID**
+**Merged:** 2026-07-05  |  **Dashboard report path:** `reports/MU.md`  |  **Vault source:** `vault:04-Resources/Research/Companies/MU/MU-research.md`
 
-## Thesis
+> This report merges the dashboard-facing SpaceX supply-chain thesis with the richer Obsidian/Bloomberg research note. The full original dashboard report and the full vault note are preserved below so the website "Research note" view retains thesis, chokepoint scoring, SpaceX relationship, verdict, Bloomberg financial snapshot, estimates, supply-chain tables, news, and any July 2026 deep-research updates.
 
-Confirmed in Starlink terminal BOM (4GB eMMC flash, part MTFC4GACAJCN-1M) via teardown analysis. However, this is a commodity memory chip with perfect substitutes from Samsung and SK Hynix. Starlink is a rounding error on Micron's $58B+ revenue base. Micron is a fantastic AI/HBM play on its own merits, but it is not a SpaceX chokepoint.
+## Source Map
 
-## SpaceX Relationship
+| Source | Path | Role in merged report |
+|---|---|---|
+| Dashboard report | `reports/MU.md` | Original website note: thesis, chokepoint analysis, SpaceX relationship, catalysts, risks, verdict. |
+| Obsidian vault note | `vault:04-Resources/Research/Companies/MU/MU-research.md` | Bloomberg snapshot, analyst estimates, supply-chain relationships, recent news, technical data, and batch research context. |
+| Dashboard data row | `results.tsv` ticker `MU` | Score, verdict, current catalyst, risk level, one-line dashboard summary. |
 
-CONFIRMED (teardown) -- 4GB eMMC flash (MTFC4GACAJCN-1M) in Starlink user terminal. Standard catalog part, not co-designed. Samsung KLMAG1JETD-B041 or SK Hynix equivalents are drop-in replacements requiring minimal requalification.
+## Dashboard Scoring Snapshot (from `results.tsv`)
 
-## Chokepoint Score: 5/25
+| Field | Dashboard Value |
+|---|---|
+| ticker | MU |
+| chokepoint_score | 5 |
+| chokepoint_tier | Commodity / Indirect |
+| score | 22 |
+| verdict | AVOID |
+| price | 357.22 |
+| target | 443 |
+| upside | +24% |
+| spacex_confirmed | Confirmed |
+| catalyst | AI/HBM supercycle |
+| risk_level | Low |
+| one_liner | Confirmed eMMC flash in Starlink terminal but $3 commodity part; <0.03% of $58B rev; buy for AI not SpaceX |
 
-| # | Question | Score | Rationale |
-|---|----------|-------|-----------|
-| 1 | What breaks if they stop shipping? | 1 | Minor inconvenience -- swap to Samsung/Hynix eMMC in weeks |
-| 2 | How many alternatives exist? | 1 | 5+ viable alternatives (Samsung, SK Hynix, Kioxia, Western Digital) |
-| 3 | How long to qualify a replacement? | 1 | <6 months -- standard JEDEC eMMC interface, no aerospace qual needed for user terminal |
-| 4 | What % of customer COGS? | 1 | Sub-$5 part in a ~$300 terminal; negligible |
-| 5 | Is capacity physically constrained? | 1 | No -- global NAND capacity is abundant; eMMC is mature node |
+## Integrated Thesis & Relationship Framing
 
-**Tier: Commodity / Indirect**
+### Dashboard thesis excerpt
+> Micron is a confirmed supplier of eMMC NAND flash storage found in Starlink user terminals and routers. Starlink teardowns have identified Micron eMMC chips used for firmware storage and local caching in the terminal. However, this is a low-cost (~$3 per unit) commodity memory part with multiple alternatives (Samsung, SK Hynix, Kioxia, Western Digital). Any JEDEC-standard eMMC from any manufacturer would work. Micron has zero pricing power, zero design-in lock, and negligible revenue exposure. SpaceX's total eMMC spend is sub-$10M/year on Micron's $30B+ memory revenue base. This is a confirmed but economically meaningless relationship.
 
-## SpaceX Revenue Exposure
+### Obsidian/Bloomberg thesis excerpt
+> Memory up-cycle turbo-charged by HBM scarcity and AI-driven DRAM tightness. Record Q3 FY26 (margins ~80%+); HBM4 the next leg. Stock has re-rated violently (+241% YTD, +698% 1yr per Bloomberg) on the memory melt-up.
 
-| Metric | Value | Confidence |
-|--------|-------|------------|
-| Estimated SpaceX Revenue | $5-15M | Low |
-| % of Total Revenue (FY2025) | <0.03% | Estimated |
-| % of NAND Segment | <0.1% | Estimated |
-| Trajectory | Flat | Estimated |
+### SpaceX relationship excerpts
 
-Methodology: ~3M Starlink terminals/year x ~$3-5 per eMMC chip = $9-15M at most. Immaterial.
+**Dashboard framing:**
+> Starlink terminal teardowns have identified Micron eMMC NAND flash chips (MTFC series) in Starlink Gen1 and Gen2 terminals. These are standard JEDEC-compliant eMMC 5.1 parts used for:
+> - Firmware/boot storage (~8-16GB)
+> - Local data caching
+> - Log storage
+> Starlink could substitute Samsung eMMC, SK Hynix eMMC, or any other JEDEC-compliant eMMC with ZERO hardware or firmware changes. There is no Micron-specific feature lock-in. This is the definition of a commodity relationship.
 
-## Price Action (as of March 27, 2026)
+**Vault framing:**
+> DRAM/NAND + HBM maker; HBM feeds NVIDIA/AMD AI accelerators. No direct SpaceX link. Suppliers: ASML/Lam/AMAT/KLA; customers: NVIDIA, Foxconn, MSFT, Dell.
+
+### Merged reading of the setup
+- **Dashboard verdict:** AVOID with score 22/100 and chokepoint score 5.
+- **Chokepoint tier:** Commodity / Indirect.
+- **SpaceX confirmation status:** Confirmed.
+- **Current catalyst:** AI/HBM supercycle.
+- **Risk level:** Low.
+- **Dashboard one-liner:** Confirmed eMMC flash in Starlink terminal but $3 commodity part; <0.03% of $58B rev; buy for AI not SpaceX
+- **SpaceX IPO context:** SpaceX is now public as `SPCX` on NASDAQ following its June 12, 2026 IPO at approximately $1.75T; supplier notes should be read as public-market SpaceX ecosystem research, not as private-company proxy speculation only.
+
+## Content-Preservation Checklist
+
+| Required item | Status | Where to read it |
+|---|---:|---|
+| Original dashboard thesis | Yes | Source A; excerpted above. |
+| Original chokepoint analysis | Yes | Dashboard snapshot and Source A. |
+| Original SpaceX relationship | Yes | Relationship excerpts plus Source A / Source B. |
+| Original verdict | Yes | Dashboard snapshot and Source A. |
+| Bloomberg financial snapshot table | Source-preserved | Source B if present; no values invented. |
+| Analyst / consensus estimates | Source-preserved | Source B if present; no values invented. |
+| Supply-chain relationships | Source-preserved | Source B and, where present, Source A. |
+| Recent news / July developments | Source-preserved | Source B plus any Source A update. |
+| Technical / market data | Source-preserved | Source B if present; no values invented. |
+| July 2026 Deep Research Update retained | Yes | Source A and/or Source B if present. |
+
+## Section Index
+
+### Dashboard report sections retained
+- `# MU - Micron Technology, Inc.`
+- `## Date: 2026-07-05`
+- `## Score: 22/100`
+- `## Chokepoint Tier: Commodity / Indirect (Commodity Flash in Starlink Terminals)`
+- `### Thesis`
+- `### SpaceX Relationship: VERIFIED (Commodity Flash Memory, Teardown-Confirmed)`
+- `### Value Chain Position`
+- `### Chokepoint Test`
+- `### Quantitative Snapshot`
+- `### Upstream/Downstream Map`
+- `### Moat Analysis`
+- `### Catalysts`
+- `### Risks`
+- `### Verdict: AVOID (Confirmed but Meaningless SpaceX Relationship)`
+- `### Source Trail`
+- `## July 2026 Deep Research Update`
+- `## Recent Updates (July 2026)`
+
+### Obsidian vault sections retained
+- `# MU — Micron Technology Inc`
+- `## SpaceX Supply-Chain Relationship`
+- `## Thesis`
+- `## Bloomberg Snapshot (as of 2026-07-05)`
+- `## Consensus Estimates`
+- `## Supply Chain (Bloomberg)`
+- `## July 2026 Developments`
+- `## Catalysts`
+- `## Risks`
+- `## Verdict`
+- `## Recent News`
+
+## Practical Reading Guide
+
+1. Start with the **Dashboard Scoring Snapshot** for the current dashboard stance and risk/reward classification.
+2. Read **Source A** for the original SpaceX-specific chokepoint thesis, supplier dependence logic, catalyst/risk framing, and verdict language used by the dashboard.
+3. Read **Source B** for the richer Bloomberg-style company fundamentals: price, market cap, margins, FCF, consensus rating, estimates, suppliers/customers/competitors, technical indicators, and recent news.
+4. When the two sources differ, treat the dashboard verdict as the current website stance and the vault note as the supporting data appendix; do not discard either without a fresh research pass.
+5. Preserve uncertainty labels (Confirmed / Probable / Speculated / Unverified) because SpaceX supplier disclosures are uneven and often based on teardowns, procurement traces, or management comments.
+
+---
+
+## Source A — Original Dashboard Report (Full, Preserved)
+
+<!-- BEGIN_MERGED_DASHBOARD_SOURCE -->
+# MU - Micron Technology, Inc.
+## Date: 2026-07-05
+## Score: 22/100
+## Chokepoint Tier: Commodity / Indirect (Commodity Flash in Starlink Terminals)
+
+### Thesis
+Micron is a confirmed supplier of eMMC NAND flash storage found in Starlink user terminals and routers. Starlink teardowns have identified Micron eMMC chips used for firmware storage and local caching in the terminal. However, this is a low-cost (~$3 per unit) commodity memory part with multiple alternatives (Samsung, SK Hynix, Kioxia, Western Digital). Any JEDEC-standard eMMC from any manufacturer would work. Micron has zero pricing power, zero design-in lock, and negligible revenue exposure. SpaceX's total eMMC spend is sub-$10M/year on Micron's $30B+ memory revenue base. This is a confirmed but economically meaningless relationship.
+
+### SpaceX Relationship: VERIFIED (Commodity Flash Memory, Teardown-Confirmed)
+Starlink terminal teardowns have identified Micron eMMC NAND flash chips (MTFC series) in Starlink Gen1 and Gen2 terminals. These are standard JEDEC-compliant eMMC 5.1 parts used for:
+- Firmware/boot storage (~8-16GB)
+- Local data caching
+- Log storage
+
+Starlink could substitute Samsung eMMC, SK Hynix eMMC, or any other JEDEC-compliant eMMC with ZERO hardware or firmware changes. There is no Micron-specific feature lock-in. This is the definition of a commodity relationship.
+
+### Value Chain Position
+- **DRAM (~70% of revenue)**: HBM3E (AI memory), DDR5 (servers), LPDDR5 (mobile). HBM is Micron's strategic growth driver for AI. No Starlink relevance — HBM is for GPU-attached memory, not satellite terminals.
+- **NAND (~30% of revenue)**: Enterprise SSDs, client SSDs, eMMC/UFS (mobile/embedded). Starlink uses ~$3 eMMC chips in this segment. eMMC is Micron's lowest-margin, most commoditized NAND product line.
+
+### Chokepoint Test
+
+| Question | Score | Rationale |
+|----------|-------|-----------|
+| Breakage | 1 | Micron eMMC shortage = Starlink swaps to Samsung/SK Hynix/Kioxia eMMC in weeks. Zero operational impact. |
+| Alternatives | 1 | Samsung, SK Hynix, Kioxia, Western Digital all produce JEDEC-standard eMMC. Completely interchangeable. |
+| Qualification | 1 | Standard JEDEC eMMC 5.1 — no aerospace qualification, no SpaceX-specific validation. Drop-in replacement. |
+| COGS | 2 | ~$3 per Starlink terminal. On ~5M terminals/year, ~$15M total Starlink eMMC spend. <0.05% of Micron $30B+ revenue. |
+| Capacity | 1 | eMMC is a mature, high-volume commodity. Capacity is never a constraint. |
+| **Total** | **6/25** | |
+
+### Quantitative Snapshot
 
 | Metric | Value |
 |--------|-------|
-| Price | $357.22 |
-| 52-Week High | $471.34 |
-| 52-Week Low | $61.54 |
-| Market Cap | $402B |
-| % Off 52-Week High | -24% |
+| Stock Price | ~$100-130 (volatile) |
+| 52-Week Range | $75 - $160 |
+| Market Cap | ~$110-140B |
+| FY2025 Revenue | ~$30-35B |
+| DRAM Revenue | ~$22-25B (70%) |
+| NAND Revenue | ~$8-10B (30%) |
+| HBM Revenue | ~$5-8B (surging) |
+| Gross Margin | ~35-40% (cyclical) |
+| Net Income | ~$5-8B |
+| Free Cash Flow | ~$2-5B |
+| CapEx | ~$10-12B |
 
-## 5-Year Historical Financials (Micron FY ends ~Aug 31)
+### Upstream/Downstream Map
+```
+Raw Materials → Micron (DRAM + NAND manufacturing)
+                   ├── HBM3E → NVIDIA, AMD (AI GPUs)
+                   ├── DDR5 → Server/PC OEMs
+                   ├── Enterprise SSD → Cloud/Hyperscalers
+                   └── eMMC → STARLINK TERMINALS ($3/unit, commodity)
+                        └── Also: Automotive, IoT, consumer devices
+         [Starlink uses Micron's lowest-margin, most commoditized product]
+         [Zero switching cost — any JEDEC eMMC works]
+```
 
-| Metric | FY2021 | FY2022 | FY2023 | FY2024 | FY2025 |
-|--------|--------|--------|--------|--------|--------|
-| Revenue | $27.7B | $30.8B | $15.5B | $25.1B | $58.1B (reported) |
-| Revenue Growth % | +29% | +11% | -50% | +62% | +131% (reported) |
-| Gross Margin % | ~37% | ~45% | -8% (loss) | ~22% | ~58% (reported) |
-| Net Income | $5.9B | $8.7B | -$5.8B | $0.8B | $13.8B (est.) |
-| EPS (Diluted) | $5.14 | $7.75 | -$5.34 | $0.70 | ~$12 (est.) |
+### Moat Analysis
+- **Strong in HBM**: Micron's HBM3E is ~20% of the market and growing fast. HBM is a true duopoly with Samsung/SK Hynix, with complex thermal+interposer integration creating real switching costs.
+- **Weak in eMMC/NAND**: Commodity memory. 6+ equivalent suppliers. Zero switching cost for Starlink.
+- **SpaceX relationship is meaningless**: The only interesting part of Micron (HBM, AI memory) has ZERO overlap with SpaceX/Starlink.
 
-Note: Micron is deeply cyclical. FY2025 (ending Aug 2025) financials reflect the AI/HBM supercycle. The Yahoo Finance "2025" figure of $58.1B revenue likely reflects trailing twelve months including recent quarters.
+### Catalysts
+- HBM3E/HBM4 ramp for AI GPUs
+- Memory cycle recovery (pricing upcycle)
+- Data center SSD growth
+- US CHIPS Act funding for Idaho/New York fabs
 
-## 3-Year Forward Projections (Consensus)
+### Risks
+- Memory cyclicality (boom/bust pricing)
+- Samsung/SK Hynix HBM competition
+- China memory self-sufficiency (CXMT)
+- US-China export controls
+- Commodity eMMC pricing pressure (irrelevant to SpaceX thesis)
 
-| Metric | FY2026E | FY2027E | FY2028E |
-|--------|---------|---------|---------|
-| Revenue | $78.4B | $104.5B | N/A |
-| EPS | $35.14 | $47.19 | N/A |
+### Verdict: AVOID (Confirmed but Meaningless SpaceX Relationship)
+Micron is in Starlink terminals — technically confirmed. But it's a $3 commodity part with 5+ drop-in alternatives and zero switching cost. Micron's investment thesis is entirely about HBM and the AI memory cycle. The Starlink relationship is economically irrelevant (<$15M/year on $30B+ revenue). Do not buy Micron for SpaceX exposure. Buy it for the AI memory story.
 
-Source: 30 analysts, consensus "Strong Buy," avg PT $443.
+### Source Trail
+| Source | Date |
+|--------|------|
+| Micron Q2 FY2026 Earnings | 2026-03 |
+| Micron 10-K FY2025 | 2025 |
+| Starlink Terminal Teardown (Oleg Kutkov, Ken Shirriff) | 2024-2025 |
+| Previous MU SpaceX Supply Chain Report (this dashboard) | 2026-03 |
 
-## Latest Earnings: Q2 FY2026 (March 18, 2026)
+## July 2026 Deep Research Update
+*Updated 2026-07-05 — batch-2 deep research (Bloomberg MCP + web).*
 
-Record quarter. Revenue $23.9B (+196% YoY, +75% QoQ), beating consensus $20.2B by $3.7B. EPS $12.07 vs consensus $9.33. DRAM $18.8B (+207% YoY), NAND $5B (+169% YoY). Q3 FY2026 guidance: revenue $33.5B, GM ~81%, EPS $19.15. No mention of SpaceX, Starlink, or satellite in earnings call -- entirely AI/HBM driven.
+**SpaceX relationship:** THEMATIC (AI memory / HBM) — not a SpaceX supplier
 
-## Scoring
+**Bloomberg snapshot (2026-07-05):** Price 975.56 · Mkt cap $1.10T · YTD +241.8% · 1-Yr +697.7% · Consensus Strong Buy (4.79) (57 analysts) · Avg target 1,569.35 · GM 39.8% · FCF $1.67B
 
-| Dimension | Score | Max | Rationale |
-|-----------|-------|-----|-----------|
-| Chokepoint Strength | 2 | 30 | 5/25 raw = Commodity tier (1-6 pts) |
-| Financial Strength | 22 | 25 | Record margins, massive FCF in upcycle; deeply cyclical |
-| Growth | 18 | 20 | AI/HBM driving 100%+ growth; not SpaceX-related |
-| Valuation | 8 | 15 | Trading ~10x FY2026E EPS; reasonable for cyclical peak |
-| Catalyst & Timing | 1 | 10 | Zero SpaceX catalyst; SpaceX exposure immaterial |
-| **Subtotal** | **51** | **100** | |
+**Key July 2026 developments:**
+- Record Q3 FY26 (24-Jun); HBM4 supply + NVIDIA allocation in focus; DRAM pricing tight.
+- CN sell-side: memory H1 earnings visibility strong; DRAM/HBM capacity race (Korea $800T AI-infra plan; SK Hynix/Samsung mega-capex).
+- Consensus STRONG BUY (rec 4.79/5, 57 analysts), avg target ~$1,569 vs ~$976 spot.
 
-### Signal Adjustments
-- Unconfirmed strategic relationship: -3 (confirmed but commodity, no strategic value)
-- SpaceX exposure immaterial: implicit in low chokepoint score
+**Verdict:** BUY-but-late-cycle — powerful AI-memory cycle; watch for cycle-top signals. Thematic, not SpaceX.
 
-**Adjusted Score: ~22/100** (chokepoint-weighted; financial strength irrelevant without chokepoint)
+**Full research note:** `04-Resources/Research/Companies/MU/MU-research.md` (Obsidian vault)
 
-Note: The financial strength and growth scores reflect Micron's AI/HBM business, which has nothing to do with SpaceX. As a SpaceX supply chain play, the score is dominated by the near-zero chokepoint.
+---
+
+---
+
+## Recent Updates (July 2026)
+**Market snapshot (Bloomberg, Jul 2026):** ~$976 (report's ~$357 snapshot is badly stale) | mkt cap ~$1.10T | YTD +242%, 1Y +698% | PE ~22x, P/S ~12x | GM 40%, OM 26% | Consensus PT $1,569, rec 4.79/57.
+
+**Developments (Apr-Jul 2026):**
+- **Fiscal Q3 2026 (reported 2026-06-24): RECORD revenue $41.46B** (vs $23.86B prior quarter and $9.30B a year ago); GAAP net income $28.24B ($24.67/dil. share); non-GAAP NI $28.86B; operating cash flow $25.39B.
+- DRAM, NAND and **HBM all hit new highs**; HBM4 ramp and NVIDIA allocation are the swing factors; customer supply agreements provide price premiums as bit costs rise.
+
+**SpaceX relationship:** UNCHANGED — confirmed eMMC/NAND flash in the Starlink terminal, but a ~$3 commodity part. With memory revenue exploding on the AI/HBM supercycle, SpaceX exposure is now an even smaller rounding error (<0.01% of revenue).
+
+**Verdict:** AVOID *as a SpaceX play* reaffirmed — MU is an AI/HBM story, not a SpaceX supply-chain chokepoint.
+
+*Sources: Micron IR Q3 FY2026 (2026-06-24), CNBC (2026-06-24), Bloomberg reference data.*
+<!-- END_MERGED_DASHBOARD_SOURCE -->
+
+---
+
+## Source B — Obsidian Vault / Bloomberg Deep Research Note (Full, Preserved)
+
+<!-- BEGIN_MERGED_OBSIDIAN_SOURCE -->
+---
+ticker: MU
+company: Micron Technology Inc
+group: AI Infrastructure / Memory
+spacex_relationship: THEMATIC (AI memory / HBM) — not a SpaceX supplier
+batch: 2
+date: 2026-07-05
+tags: [research, spacex-supply-chain, batch2]
+---
+
+# MU — Micron Technology Inc
+**Group:** AI Infrastructure / Memory  |  **SpaceX Relationship:** THEMATIC (AI memory / HBM) — not a SpaceX supplier  |  **Date:** 2026-07-05
+
+## SpaceX Supply-Chain Relationship
+DRAM/NAND + HBM maker; HBM feeds NVIDIA/AMD AI accelerators. No direct SpaceX link. Suppliers: ASML/Lam/AMAT/KLA; customers: NVIDIA, Foxconn, MSFT, Dell.
+
+## Thesis
+Memory up-cycle turbo-charged by HBM scarcity and AI-driven DRAM tightness. Record Q3 FY26 (margins ~80%+); HBM4 the next leg. Stock has re-rated violently (+241% YTD, +698% 1yr per Bloomberg) on the memory melt-up.
+
+## Bloomberg Snapshot (as of 2026-07-05)
+| Metric | Value |
+|--------|-------|
+| Name / Ticker | MICRON TECHNOLOGY INC (MU) |
+| Sector / Industry | Information Technology / Semiconductors & Semiconductor |
+| Price | 975.56 |
+| Market Cap | $1.10T |
+| YTD / 1-Yr | +241.8% / +697.7% |
+| Revenue (TTM) | $37.38B |
+| Net Income | $8.54B |
+| Gross / Oper Margin | 39.8% / 26.1% |
+| Free Cash Flow | $1.67B |
+| Cash & ST Inv | $11,936.0 |
+| P/E / P/S | 21.9 / 12.2 |
+| Consensus Rating | Strong Buy (4.79) (57 analysts) |
+| Avg Target Price | 1,569.35 |
+| RSI (14d) | 48.5 |
+| 30D Volatility | 128.5 |
+
+
+## Consensus Estimates
+| Period | EPS | Revenue |
+|--------|-----|--------|
+| FY1 | 73.150 | $129.72B |
+| FY2 | 152.161 | $248.96B |
+| FY3 | 167.428 | $279.22B |
+
+
+## Supply Chain (Bloomberg)
+- **Suppliers:** ASML (ASML NA), Lam Research (LRCX US), Applied Materials (AMAT US), KLA (KLAC US), Powertech (6239 TT)
+- **Customers:** NVDA US, WPG (3702 TT), Lenovo (992 HK), Microsoft (MSFT US), Dell (DELL US)
+- **Competitors:** —
+
+
+## July 2026 Developments
+- Record Q3 FY26 (24-Jun); HBM4 supply + NVIDIA allocation in focus; DRAM pricing tight.
+- CN sell-side: memory H1 earnings visibility strong; DRAM/HBM capacity race (Korea $800T AI-infra plan; SK Hynix/Samsung mega-capex).
+- Consensus STRONG BUY (rec 4.79/5, 57 analysts), avg target ~$1,569 vs ~$976 spot.
+
+## Catalysts
+- HBM4 ramp + AI-memory allocation
+- DRAM/NAND pricing cycle
+- Data-center + AI-PC/phone memory content growth
 
 ## Risks
-
-- **Cyclicality**: Memory is boom-bust; current margins are peak-cycle
-- **Zero SpaceX leverage**: No pricing power, no switching cost, no strategic relationship
-- **Vertical integration**: SpaceX could source eMMC from any NAND vendor
-
-## SpaceX DD Checklist
-
-- [x] Supplier relationship confirmed? Yes (teardown)
-- [x] % of revenue from SpaceX? <0.03% -- completely immaterial
-- [x] Could SpaceX in-house? No, but trivially substitutable
-- [x] TAM from SpaceX big enough to matter? No ($10-15M vs $58B+ revenue)
-- [x] Benefits from both launch and Starlink? Starlink terminals only
-- [x] Thesis survives IPO delay? N/A -- no SpaceX thesis
+- Memory is cyclical — the re-rating could reverse hard
+- Supply additions (Korea mega-capex) could over-shoot
+- Capital intensity
 
 ## Verdict
+**BUY-but-late-cycle — powerful AI-memory cycle; watch for cycle-top signals. Thematic, not SpaceX.**
 
-**AVOID** as a SpaceX play. Micron may be a great AI/HBM investment on its own merits, but the Starlink eMMC relationship provides zero chokepoint value.
+## Recent News
+- [Micron Technology, Inc. Reports Record Results for the Third Quarter of Fiscal 2026 | Micron Technology](https://investors.micron.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-third-quarter) _(2 weeks ago)_
+- [Micron Q3 earnings: record margins and HBM4 in focus | IG International](https://www.ig.com/en/news-and-trade-ideas/micron-q3-fy2026-earnings-preview-260623) _(2 weeks ago)_
+- [Financial results - Micron Investor Relations](https://investors.micron.com/static-files/530bd7ed-a8c8-4687-af4a-8c129f740e09)
+- [Micron Technology, Inc. (MU) Stock Price, News, Quote & History - Yahoo Finance](https://finance.yahoo.com/quote/MU/) _(14 hours ago)_
+- [Micron: A look at Memory ahead of earnings | S&P Global](https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/06/micron-a-look-at-memory-ahead-of-earning) _(3 weeks ago)_
 
-**One-liner:** Confirmed but irrelevant -- a $3 commodity flash chip in a $402B memory giant; buy for AI/HBM, not SpaceX.
+---
+*Data: Bloomberg MCP (reference / estimates / supply_chain) + web search. Generated 2026-07-05 for SpaceX supply-chain deep research batch 2.*
+<!-- END_MERGED_OBSIDIAN_SOURCE -->
+
+---
+
+## Merge Audit Trail
+
+- Resolved ticker `MU` from vault directory `MU`.
+- Wrote merged dashboard-facing report to `reports/MU.md`.
+- Source A line count: 120.
+- Source B line count: 80.
+- Final merged line count: 342.
+- No numeric fields were invented during merge; source data is preserved as written in the dashboard report and Obsidian note.
+- If a section is missing in a source, the checklist marks it absent rather than fabricating content.

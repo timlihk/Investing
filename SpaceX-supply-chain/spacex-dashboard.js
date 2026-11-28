@@ -6,6 +6,8 @@
   let activeModalRow = null;
   let detailChart = null;
   let detailChartResizeObserver = null;
+  let detailChartTicker = null;
+  let detailChartSeries = null;
   const liveState = {
     quotesBySymbol: new Map(),
     detailsBySymbol: new Map(),
@@ -55,6 +57,37 @@
   initializePanelSizing();
   render();
   hydrateLiveQuotes();
+  hydrateAllDetails();
+
+  // Manual refresh only — no auto-refresh intervals
+  // User clicks the refresh button to update prices and charts
+
+  // Global refresh function — clears all cached data and re-fetches everything
+  let isRefreshing = false;
+  async function refreshAll() {
+    if (isRefreshing) return;
+    isRefreshing = true;
+    const btn = document.getElementById("refresh-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Refreshing…";
+      btn.classList.add("is-refreshing");
+    }
+    // Clear all cached live data
+    liveState.quoteHydrated = false;
+    liveState.quotesBySymbol.clear();
+    liveState.detailsBySymbol.clear();
+    // Re-fetch everything
+    await Promise.all([hydrateLiveQuotes(), hydrateAllDetails()]);
+    isRefreshing = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "↻ Refresh";
+      btn.classList.remove("is-refreshing");
+    }
+  }
+  // Expose globally so the HTML button can call it
+  window.refreshAllDashboard = refreshAll;
 
   function bindEvents() {
     elements.searchInput.addEventListener("input", (event) => {
@@ -399,7 +432,7 @@
     const failureCount = Array.isArray(data.failures) ? data.failures.length : 0;
     const failureNote = failureCount ? ` ${failureCount} ticker${failureCount === 1 ? "" : "s"} fell back to research-only values.` : "";
     const sortNote = state.sortKey === "chokepointScore"
-      ? " Choking power uses a 25-point rubric: structure, moat durability, chain purity, and pricing power; ties break on SpaceX exposure and market cap."
+      ? " Choking power uses a 25-point rubric: breakage, alternatives, qualification, COGS, and capacity (5 points each); ties break on SpaceX exposure and market cap."
       : "";
     elements.boardNote.textContent = `Showing ${filteredRows.length} names across ${visibleSegments} segments. Rows are grouped by segment and sorted inside each segment.${failureNote}${sortNote}`;
   }
@@ -501,6 +534,7 @@
   function renderDetail(row) {
     if (!row) {
       elements.detailTop.innerHTML = '<div class="empty">No row selected.</div>';
+      destroyDetailChart();
       elements.chartHost.innerHTML = "";
       return;
     }
@@ -553,8 +587,8 @@
         ${renderFinancialSnapshotMarkup(row, { title: "Yahoo Financial Snapshot" })}
         ${row.catalystShort ? `<p class="note"><strong>Catalyst:</strong> ${escapeHtml(row.catalystShort)}</p>` : ""}
         <p class="note"><strong>Choking power:</strong> ${row.chokepointScore == null ? "n/a" : `${escapeHtml(row.chokepointScore.toFixed(1))}/25`} (${escapeHtml(row.chokepointTier || "n/a")}). <strong>Structure:</strong> ${escapeHtml(row.chokepointStructure || "n/a")}. <strong>Moat:</strong> ${escapeHtml(row.moat || "n/a")}.</p>
-        ${row.chokepointBreakdown ? `<p class="note"><strong>Rubric:</strong> structure ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.structuralControl))}/12, moat ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.moatDurability))}/5, purity ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.opticsPurity))}/5, pricing ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.pricingPower))}/3.</p>` : ""}
-        <p class="note"><strong>Risk:</strong> ${escapeHtml(row.riskLevel || "n/a")}. <strong>CHIPS status:</strong> ${escapeHtml(row.chipsStatus || "n/a")}${row.chipsDetail ? ` - ${escapeHtml(row.chipsDetail)}` : ""}</p>
+        ${row.chokepointBreakdown ? `<p class="note"><strong>Rubric:</strong> breakage ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.breakage))}/5, alternatives ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.alternatives))}/5, qualification ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.qualification))}/5, COGS ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.cogs))}/5, capacity ${escapeHtml(formatBreakdownValue(row.chokepointBreakdown.capacity))}/5.</p>` : ""}
+        <p class="note"><strong>Risk:</strong> ${escapeHtml(row.riskLevel || "n/a")}. <strong>SpaceX relationship:</strong> ${escapeHtml(row.relationshipStatus || "n/a")}.</p>
       </div>
     `;
 
@@ -810,30 +844,13 @@
       ["EV/Sales", formatRatio(metrics.enterpriseToRevenue ?? metrics.priceToSales)],
       ["Gross Margin", metrics.grossMargins == null ? "n/a" : formatPercent(metrics.grossMargins, 1)],
       ["Operating Margin", metrics.operatingMargins == null ? "n/a" : formatPercent(metrics.operatingMargins, 1)],
-      ["LT EPS Growth", metrics.longTermGrowth == null ? "n/a" : formatPercent(metrics.longTermGrowth, 1)],
       ["TTM Revenue", formatMoneyCompact(metrics.revenueTtm, metrics.currency)],
       ["TTM EBITDA", formatMoneyCompact(metrics.ebitdaTtm, metrics.currency)],
       ["Cash", formatMoneyCompact(metrics.totalCash, metrics.currency)],
       ["Debt", formatMoneyCompact(metrics.totalDebt, metrics.currency)]
     ].filter(([, value]) => value !== "n/a");
 
-    const historicalRows = (metrics.historicalFinancials || []).map((entry) => [
-      entry.period,
-      formatMoneyCompact(entry.revenue, metrics.currency),
-      formatMoneyCompact(entry.ebitda, metrics.currency),
-      formatMoneyCompact(entry.netIncome, metrics.currency),
-      formatRatio(entry.eps)
-    ]);
-
-    const forwardRows = (metrics.forwardFinancials || []).map((entry) => [
-      entry.period,
-      formatMoneyCompact(entry.revenue, metrics.currency),
-      entry.revenueGrowth == null ? "n/a" : formatPercent(entry.revenueGrowth, 1),
-      formatRatio(entry.eps),
-      entry.epsGrowth == null ? "n/a" : formatPercent(entry.epsGrowth, 1)
-    ]);
-
-    if (!valuationRows.length && !historicalRows.length && !forwardRows.length) {
+    if (!valuationRows.length) {
       return "";
     }
 
@@ -841,9 +858,7 @@
       <div class="note note-table-wrap">
         ${title ? `<strong>${escapeHtml(title)}</strong>` : ""}
         ${valuationRows.length ? renderMetricTable(["Metric", "Value"], valuationRows) : ""}
-        ${historicalRows.length ? renderMetricTable(["Actual", "Revenue", "EBITDA", "Net Income", "EPS"], historicalRows) : ""}
-        ${forwardRows.length ? renderMetricTable(["Street View", "Revenue", "Rev YoY", "EPS", "EPS YoY"], forwardRows) : ""}
-        <div class="fallback-caption">Source: Yahoo Finance. Live quote summary overrides the embedded snapshot when available; annual financials and analyst estimates fall back to the embedded data.</div>
+        <div class="fallback-caption">Source: Yahoo Finance. Live quote summary overrides the embedded snapshot when available.</div>
       </div>
     `;
   }
@@ -929,9 +944,44 @@
     }
 
     if (!window.LightweightCharts || typeof window.LightweightCharts.createChart !== "function") {
+      destroyDetailChart();
       renderSvgFallbackChart(row, series.map((point) => point.value));
       return;
     }
+
+    const candleData = candleSeries.length
+      ? candleSeries
+      : series.map((point) => ({
+          time: point.time,
+          open: point.value,
+          high: point.value,
+          low: point.value,
+          close: point.value
+        }));
+
+    // Fast path: same ticker and the existing chart's canvas is still mounted.
+    // Update series data in place instead of destroying and recreating the chart,
+    // which otherwise churns on every render()/hydration/quote-refresh call.
+    if (
+      detailChart &&
+      detailChartSeries &&
+      detailChartTicker === row.ticker &&
+      detailChartSeries.canvas &&
+      elements.chartHost.contains(detailChartSeries.canvas)
+    ) {
+      detailChartSeries.price.setData(candleData);
+      if (detailChartSeries.volume) {
+        detailChartSeries.volume.setData(volumeSeries);
+      }
+      detailChartSeries.smas.forEach(({ series: lineSeries, period }) => {
+        lineSeries.setData(computeSmaSeries(series, period));
+      });
+      detailChart.timeScale().fitContent();
+      return;
+    }
+
+    // Rebuild path: no chart yet, ticker changed, or canvas was replaced.
+    destroyDetailChart();
 
     elements.chartHost.innerHTML = `
       <div class="fallback-chart">
@@ -946,8 +996,6 @@
     if (!canvas) {
       return;
     }
-
-    destroyDetailChart();
 
     const LightweightCharts = window.LightweightCharts;
     detailChart = LightweightCharts.createChart(canvas, {
@@ -991,16 +1039,11 @@
       priceLineVisible: false,
       lastValueVisible: true
     });
-    priceSeries.setData(candleSeries.length ? candleSeries : series.map((point) => ({
-      time: point.time,
-      open: point.value,
-      high: point.value,
-      low: point.value,
-      close: point.value
-    })));
+    priceSeries.setData(candleData);
 
+    let histogramSeries = null;
     if (volumeSeries.length) {
-      const histogramSeries = detailChart.addHistogramSeries({
+      histogramSeries = detailChart.addHistogramSeries({
         priceFormat: { type: "volume" },
         priceScaleId: "",
         priceLineVisible: false,
@@ -1015,10 +1058,25 @@
       histogramSeries.setData(volumeSeries);
     }
 
-    addSmaSeries(detailChart, series, 10, "#ce8b2d");
-    addSmaSeries(detailChart, series, 20, "#8262d8");
-    addSmaSeries(detailChart, series, 50, "#277da1");
-    addSmaSeries(detailChart, series, 200, "#7a8b2e");
+    const smaConfigs = [
+      [10, "#ce8b2d"],
+      [20, "#8262d8"],
+      [50, "#277da1"],
+      [200, "#7a8b2e"]
+    ];
+    const smas = smaConfigs.map(([period, color]) => {
+      const lineSeries = detailChart.addLineSeries({
+        color,
+        lineWidth: 1.5,
+        priceLineVisible: false,
+        lastValueVisible: false
+      });
+      lineSeries.setData(computeSmaSeries(series, period));
+      return { series: lineSeries, period };
+    });
+
+    detailChartSeries = { price: priceSeries, volume: histogramSeries, smas, canvas };
+    detailChartTicker = row.ticker;
 
     detailChart.timeScale().fitContent();
     detailChartResizeObserver = new ResizeObserver(() => {
@@ -1043,20 +1101,8 @@
       detailChart.remove();
       detailChart = null;
     }
-  }
-
-  function addSmaSeries(chart, series, period, color) {
-    const smaSeries = computeSmaSeries(series, period);
-    if (!smaSeries.length) {
-      return;
-    }
-    const lineSeries = chart.addLineSeries({
-      color,
-      lineWidth: 1.5,
-      priceLineVisible: false,
-      lastValueVisible: false
-    });
-    lineSeries.setData(smaSeries);
+    detailChartTicker = null;
+    detailChartSeries = null;
   }
 
   function computeSmaSeries(series, period) {
@@ -1272,6 +1318,30 @@
     if (updated) {
       render();
     }
+  }
+
+  // Auto-fetch detail for all tickers on load (not just on click)
+  let detailHydrationGeneration = 0;
+  let detailHydrationRunning = false;
+
+  async function hydrateAllDetails() {
+    if (detailHydrationRunning) return;
+    detailHydrationRunning = true;
+    const generation = ++detailHydrationGeneration;
+    // Use larger batches for faster initial load (92 tickers / 10 per batch = 10 rounds)
+    const batchSize = 10;
+    for (let i = 0; i < data.rows.length; i += batchSize) {
+      if (generation !== detailHydrationGeneration) {
+        detailHydrationRunning = false;
+        return; // A newer generation started, abort this one
+      }
+      const batch = data.rows.slice(i, i + batchSize);
+      await Promise.allSettled(batch.map(row => ensureLiveDetail(row)));
+      if (generation === detailHydrationGeneration) {
+        render();
+      }
+    }
+    detailHydrationRunning = false;
   }
 
   async function fetchLiveQuoteChunk(symbols) {
