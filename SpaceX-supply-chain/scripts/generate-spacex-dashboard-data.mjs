@@ -95,7 +95,26 @@ const SEGMENT_BY_TICKER = {
   "SNPS": "EDA, IP & Platforms",
   "6723.T": "Satellite Semiconductors",
   "LFUS": "PCBs, Packaging & Terminal Electronics",
-  "M0YN.DE": "Ground Infrastructure & Communications"
+  "M0YN.DE": "Ground Infrastructure & Communications",
+  "RKLB": "Other",
+  "ASTS": "Other",
+  "LUNR": "Other",
+  "BKSY": "Ground Infrastructure & Communications",
+  "PL": "Ground Infrastructure & Communications",
+  "RDW": "Forgings, Flow Control & Structures",
+  "LMT": "Forgings, Flow Control & Structures",
+  "NVDA": "Satellite Semiconductors",
+  "TSM": "Satellite Semiconductors",
+  "TSLA": "Other",
+  "SYM": "Other",
+  "AVAV": "Other",
+  "KTOS": "Ground Infrastructure & Communications",
+  "BE": "Industrial Gases & Launch Ops",
+  "CEG": "Industrial Gases & Launch Ops",
+  "GEV": "Industrial Gases & Launch Ops",
+  "CRWV": "Other",
+  "GD": "Forgings, Flow Control & Structures",
+  "CPSH": "PCBs, Packaging & Terminal Electronics"
 };
 
 const NAME_OVERRIDES = {
@@ -533,6 +552,7 @@ function extractExposure(markdown, oneLiner, rankingMap, ticker) {
 function inferMoat(tier) {
   switch (tier) {
     case "Monopoly Chokepoint":
+    case "Monopoly / Critical":
       return "Very Strong";
     case "Duopoly Chokepoint":
       return "Strong";
@@ -738,6 +758,58 @@ function buildRows(results, chokepointMap, reportFiles, reportContents, rankingM
   });
 }
 
+function validateChokepointConsistency(results, chokepointMap) {
+  const problems = [];
+
+  for (const research of results) {
+    const ticker = research.ticker;
+    const headlineScore = parseMaybeNumber(research.chokepoint_score);
+    const chokepoint = chokepointMap.get(ticker);
+
+    if (!chokepoint) {
+      problems.push(`${ticker}: no chokepoint_scores.tsv breakdown row`);
+      continue;
+    }
+
+    const parts = ["breakage", "alternatives", "qualification", "cogs", "capacity"].map((key) =>
+      parseMaybeNumber(chokepoint[key])
+    );
+    if (parts.some((value) => value == null)) {
+      problems.push(`${ticker}: chokepoint breakdown has non-numeric components (${parts.join(", ")})`);
+      continue;
+    }
+
+    const sum = parts.reduce((total, value) => total + value, 0);
+    if (headlineScore != null && sum !== headlineScore) {
+      problems.push(
+        `${ticker}: breakdown components sum to ${sum} but results.tsv chokepoint_score is ${headlineScore}`
+      );
+    }
+
+    const rowScore = parseMaybeNumber(chokepoint.chokepoint_score);
+    if (rowScore != null && headlineScore != null && rowScore !== headlineScore) {
+      problems.push(
+        `${ticker}: chokepoint_scores.tsv score ${rowScore} disagrees with results.tsv score ${headlineScore}`
+      );
+    }
+
+    const rowTier = String(chokepoint.chokepoint_tier || "").trim();
+    const headlineTier = String(research.chokepoint_tier || "").trim();
+    if (rowTier && headlineTier && rowTier !== headlineTier) {
+      problems.push(
+        `${ticker}: chokepoint_scores.tsv tier "${rowTier}" disagrees with results.tsv tier "${headlineTier}"`
+      );
+    }
+  }
+
+  if (problems.length) {
+    throw new Error(
+      `Chokepoint reconciliation failed (${problems.length} issue${problems.length === 1 ? "" : "s"}):\n` +
+        problems.map((problem) => `  - ${problem}`).join("\n")
+    );
+  }
+}
+
 async function main() {
   const [results, chokepointMap, reportFiles, exposureRankingMarkdown] = await Promise.all([
     readResults(),
@@ -745,6 +817,9 @@ async function main() {
     readReportFiles(),
     fs.readFile(exposureRankingPath, "utf8")
   ]);
+
+  // Fail fast before the slow Yahoo fetch loop if the two TSVs are inconsistent.
+  validateChokepointConsistency(results, chokepointMap);
 
   const reportContents = await readReportContents(reportFiles);
   const exposureRankingMap = buildExposureRankingMap(exposureRankingMarkdown);

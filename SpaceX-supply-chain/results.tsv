@@ -6,7 +6,7 @@ ATI	20	Duopoly Chokepoint	72	HOLD	151	N/A	N/A	Speculated	Ti supply crunch + $1B 
 PH	11	Oligopoly with Moat	30	AVOID	906	N/A	N/A	Speculated	Aerospace segment growth	Low	Elite industrial compounder; no confirmed SpaceX; space <1% of $19.9B rev; $113B mkt cap too diversified
 MOG.A	16	Duopoly Chokepoint	52	HOLD	300	N/A	N/A	Partial	Artemis + defense budgets	Medium	Tier-1 space actuator/valve maker; confirmed on Falcon 9 but Marotta Controls is SpaceX primary; Optimus unsubstantiated
 VELO	14	Oligopoly with Moat	42	HOLD	13.21	N/A	N/A	Confirmed	Raptor 4 ramp + defense $32.6M	Very High	CONFIRMED SpaceX Raptor supplier (5 parts, 25 machines); but negative margins, near-bankruptcy, dilution risk
-SIF	14	Oligopoly with Moat	22	AVOID	13.99	N/A	N/A	Unverified	Defense backlog growth	High	Micro-cap forger; lists "commercial space" but NO confirmed SpaceX; space rev -53%; SpaceX 3D-prints in-house
+SIF	14	Oligopoly with Moat	22	AVOID	13.99	N/A	N/A	Unverified	Defense backlog growth	High	"Micro-cap forger; lists ""commercial space"" but NO confirmed SpaceX; space rev -53%; SpaceX 3D-prints in-house"
 TDG	14	Oligopoly with Moat	43	HOLD	1175	N/A	N/A	Speculated	Aviation aftermarket supercycle	Low	Ultimate aerospace monopoly compounder; SpaceX vertical integration antithetical to TDG model; buy for aviation not rockets
 GTLS	9	Competitive / Linked	18	AVOID	207	N/A	N/A	Unverified	Baker Hughes $210 takeout	Low	Cryo equipment leader but SpaceX builds own GSE tanks; being acquired by Baker Hughes; non-investable
 FLTCF	17	Duopoly Chokepoint	74	BUY	2.64	N/A	N/A	Confirmed	Starlink Gen2/3 + £47.3M order	High	CONFIRMED SpaceX strategic partner; E-band GaN SSPAs for Starlink; £56.3M rev +121%; 63% GM; 83% customer concentration
@@ -58,7 +58,7 @@ MRVL	12	Oligopoly with Moat	30	HOLD	N/A	N/A	N/A	Confirmed	AI networking	Low	Alas
 ACX.MC	11	Competitive / Linked	32	AVOID	12.93	N/A	N/A	Speculated	Stainless cycle recovery	Medium	Acquired Haynes International ($799M); HASTELLOY superalloys have rocket heritage but no confirmed SpaceX; 75% commodity stainless
 ETN	10	Competitive / Linked	25	AVOID	357	N/A	N/A	Speculated	Data center power	Low	$138B industrial; aerospace valves/tanks exist but Marotta is SpaceX's confirmed valve supplier; space <0.1% of $27.4B rev
 LSCC	10	Competitive / Linked	30	AVOID	90.39	N/A	N/A	Speculated	AI FPGA recovery	Low	Rad-tolerant Certus-NX-RT exists but AMD Versal is confirmed Starlink V2 FPGA; 86x P/E on 2.7% growth
-KULR	6	Commodity / Indirect	22	AVOID	2.72	N/A	N/A	Probable	K1S battery launch	Very High	Battery safety testing for "largest private space co" (SpaceX); but service contract, not hardware; -125% EBITDA; $127M mkt cap
+KULR	6	Commodity / Indirect	22	AVOID	2.72	N/A	N/A	Probable	K1S battery launch	Very High	"Battery safety testing for ""largest private space co"" (SpaceX); but service contract, not hardware; -125% EBITDA; $127M mkt cap"
 603986.SS	5	Commodity / Indirect	15	AVOID	285	N/A	N/A	Confirmed	China semi cycle	High	Teardown-confirmed GD25Q128B NOR flash in Gen1 router; sub-$1 commodity part; Shanghai-listed; geopolitical risk
 TRYIY	18	Duopoly Chokepoint	55	HOLD	14.17	N/A	N/A	Confirmed	Aerospace composites	Low	ADR for 3402.T (Toray); see 3402.T report; prefer primary Tokyo listing for liquidity
 MU	5	Commodity / Indirect	22	AVOID	357.22	443	+24%	Confirmed	AI/HBM supercycle	Low	Confirmed eMMC flash in Starlink terminal but $3 commodity part; <0.03% of $58B rev; buy for AI not SpaceX
@@ -70,3 +70,22 @@ ADI	7	Competitive / Linked	27	HOLD	312	N/A	N/A	Confirmed	Analog recovery	Low	Con
 ON	6	Commodity / Indirect	27	AVOID	63.10	N/A	N/A	Confirmed	SiC automotive pivot	Low	Confirmed FDMS86182 MOSFET in Starlink Rev 3; commodity power semi with 10+ alternatives; <0.07% of $6B revenue
 MCHP	14	Oligopoly with Moat	40	HOLD	65.63	N/A	N/A	Probable	Starshield + defense space	Medium	19% space-grade semi market share (3x nearest); rad-hard MCUs/FPGAs; but no confirmed direct SpaceX; SpaceX uses COTS on Starlink
 LFUS	5	Commodity / Indirect	22	AVOID	333	N/A	N/A	Probable	Data center/grid	Low	Probable TVS diodes in Starlink but sub-$0.10 commodity protection parts; <$2M possible SpaceX revenue on $2.4B base
+RKLB	8	Competitive / Linked	55	WATCH	98.94	N/A	N/A	Verified	Iridium acquisition; Neutron rocket development	Medium	Launch competitor + Falcon 9 rideshare customer; satellite bus manufacturer; Iridium acquisition
+ASTS	7	Competitive / Linked	50	WATCH	85.89	N/A	N/A	Verified	Direct-to-cell satellite connectivity; AT&T/Verizon partnerships	High	Direct-to-cell satellite connectivity; Starlink D2C competitor; launched on Falcon 9
+LUNR	6	Competitive / Linked	45	WATCH	20.76	N/A	N/A	Verified	NASA CLPS lunar missions; Falcon 9 launch dependency	High	Lunar lander developer; Falcon 9 primary launch; NASA CLPS contracts
+BKSY	5	Commodity / Indirect	35	AVOID	27.94	N/A	N/A	Verified	SAR satellite expansion; rideshare launches	Medium	SAR earth observation; Falcon 9 Transporter rideshare; real-time geospatial intelligence
+PL	5	Commodity / Indirect	38	AVOID	31.93	N/A	N/A	Verified	Earth observation data monetization	Medium	Earth observation constellation; frequent SpaceX rideshare customer; daily global imaging
+RDW	7	Competitive / Linked	42	WATCH	12.04	N/A	N/A	Verified	Space infrastructure contracts; solar array supply	High	Pure-play space infrastructure; solar arrays to SpaceX; space manufacturing
+LMT	8	Oligopoly with Moat	60	HOLD	505.87	N/A	N/A	Verified	DoD budget; GPS III launches on Falcon 9	Low	Largest defense contractor; ULA Vulcan competition; shared DoD supplier; GPS III on Falcon 9
+NVDA	15	Monopoly / Critical	85	BUY	198.23	N/A	N/A	Verified	xAI model training GPU demand; Blackwell ramp	Low	GPU compute leader; xAI model training; Hopper/Blackwell chips; ~$4.8T market cap
+TSM	18	Monopoly / Critical	82	BUY	468.43	N/A	N/A	Verified	3nm ramp; CoWoS capacity expansion; AI chip demand	Low	World's largest foundry; manufactures NVIDIA GPUs + Broadcom ASICs; 3nm/5nm
+TSLA	6	Competitive / Linked	55	HOLD	415.49	N/A	N/A	Unverified	Optimus robot; shared Musk ecosystem	High	Shared Musk ecosystem; Optimus robotics; manufacturing know-how transfer
+SYM	4	Commodity / Indirect	30	AVOID	43.94	N/A	N/A	Unverified	Warehouse robotics deployment	Medium	AI warehouse robotics; Walmart-backed; physical AI theme
+AVAV	7	Competitive / Linked	50	WATCH	161.19	N/A	N/A	Unverified	Drone demand; Ukraine replenishment	Medium	Tactical drones; loitering munitions; Ukraine war supplier; defense ecosystem
+KTOS	6	Competitive / Linked	45	WATCH	49.57	N/A	N/A	Unverified	Satellite ground systems; defense drone programs	Medium	Unmanned systems + satellite ground systems; Starlink ground station overlap
+BE	5	Commodity / Indirect	35	WATCH	291.81	N/A	N/A	Unverified	AI data center power demand	High	Solid oxide fuel cells; on-site data center power; xAI infrastructure synergy
+CEG	8	Oligopoly with Moat	60	HOLD	254.07	N/A	N/A	Unverified	AI data center power contracts; nuclear renaissance	Low	Largest US nuclear operator; AI data center power contracts; TMI deal precedent
+GEV	7	Oligopoly with Moat	55	HOLD	1139.0	N/A	N/A	Unverified	Grid modernization; gas turbine demand	Low	Grid equipment + gas turbines; AI data center power infrastructure
+CRWV	4	Commodity / Indirect	35	WATCH	97.7	N/A	N/A	Unverified	AI cloud GPU demand	High	AI GPU cloud provider; xAI customer; former crypto miner pivot
+GD	7	Oligopoly with Moat	55	HOLD	353.24	N/A	N/A	Unverified	DoD budget; submarine programs	Low	Defense prime; Gulfstream/subs/IT; shared DoD ecosystem
+CPSH	3	Commodity / Indirect	25	AVOID	1.25	N/A	N/A	Unverified	Space economy growth; thermal management demand	High	AlSiC thermal composites for satellite avionics; micro-cap; space-economy beneficiary
