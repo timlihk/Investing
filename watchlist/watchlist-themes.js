@@ -404,7 +404,6 @@ window.WATCHLIST_THEMES = [
       { symbol: "RDDT", name: "Reddit Inc." },
       { symbol: "REA.AX", name: "REA Group Limited" },
       { symbol: "RNG", name: "RingCentral / 铃盛" },
-      { symbol: "ROKU", name: "Roku" },
     ]
   },
   {
