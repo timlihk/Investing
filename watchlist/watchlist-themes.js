@@ -450,6 +450,7 @@ window.WATCHLIST_THEMES = [
       { symbol: "EDU.AX", name: "EDU Holdings" },
       { symbol: "ELAL.TA", name: "El Al 以色列航空" },
       { symbol: "GIVN.SW", name: "奇华顿" },
+      { symbol: "ROKU", name: "Roku" },
     ]
   },
   {
