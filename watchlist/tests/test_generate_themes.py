@@ -46,5 +46,18 @@ class GenerateThemesTests(unittest.TestCase):
         self.assertEqual(output, "")
 
 
+    def test_spacex_supplier_tag_routes_to_starlink(self):
+        result, output = self.run_generator("SNG.DE", "spacex-supplier, solar, germany")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('id: "starlink"', output)
+        self.assertIn('symbol: "SNG.DE"', output)
+
+    def test_optimus_supplier_tag_routes_to_optimus_theme(self):
+        result, output = self.run_generator("002050.SZ", "optimus-supplier, robotics, china")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('id: "optimus-supply-chain"', output)
+        self.assertIn('symbol: "002050.SZ"', output)
+
+
 if __name__ == "__main__":
     unittest.main()

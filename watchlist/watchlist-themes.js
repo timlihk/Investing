@@ -236,18 +236,27 @@ window.WATCHLIST_THEMES = [
   },
   {
     id: "starlink",
-    name: "Starlink Supply Chain 星链",
-    tagline: "Satellite direct suppliers — PCB, power, connectors, glass, tools.",
+    name: "SpaceX & Starlink Supply Chain 太空星链供应链",
+    tagline: "SpaceX, Starlink, Starship & Starmind direct suppliers — solar/HJT equipment, RF, PCB, alloys, power, connectors.",
     tickers: [
       { symbol: "2301.TW", name: "Lite-On 光宝科技" },
       { symbol: "2313.TW", name: "Compeq 金像电" },
       { symbol: "2392.TW", name: "Foxconn Interconnect 鸿海互连" },
       { symbol: "300433.SZ", name: "Lens Technology 蓝思科技" },
+      { symbol: "3305.TW", name: "昇貿科技 (Starlink焊料)" },
+      { symbol: "347700.KQ", name: "Sphere Corp (SpaceX高温合金)" },
+      { symbol: "3491.TWO", name: "UMT 昇達科 (Starlink微波组件)" },
       { symbol: "5243.TW", name: "Eson Precision 乙盛" },
+      { symbol: "603212.SS", name: "赛伍技术 (SpaceX太阳翼PI膜)" },
       { symbol: "6146.T", name: "DISCO" },
+      { symbol: "6285.TW", name: "WNC 啟碁 (Starlink终端组装)" },
       { symbol: "6412.TW", name: "Chicony Power 群光电能" },
       { symbol: "6787.T", name: "Meiko Electronics 名幸电子" },
+      { symbol: "688772.SS", name: "珠海冠宇 (Starlink终端电池)" },
       { symbol: "8027.TWO", name: "E&R Engineering" },
+      { symbol: "AADX", name: "Applied Aerospace & Defense (SpaceX贮箱/结构)" },
+      { symbol: "FTC.L", name: "Filtronic (SpaceX地面站GaN射频功放)" },
+      { symbol: "SNG.DE", name: "Singulus Technologies (SpaceX HJT光伏设备)" },
     ]
   },
   {
@@ -422,6 +431,22 @@ window.WATCHLIST_THEMES = [
       { symbol: "P911.DE", name: "保时捷 Porsche AG(做空候选 #1)" },
       { symbol: "RIVN", name: "Rivian" },
       { symbol: "XPEV", name: "XPeng 小鹏汽车 ADR / 9868.HK" },
+    ]
+  },
+  {
+    id: "optimus-supply-chain",
+    name: "Tesla Optimus Supply Chain 特斯拉机器人供应链",
+    tagline: "Tesla Optimus & humanoid robot direct hardware suppliers — actuators, planetary roller screws, harmonic reducers, motors, tactile sensors.",
+    tickers: [
+      { symbol: "002050.SZ", name: "三花智控 (Optimus执行器总成)" },
+      { symbol: "002850.SZ", name: "科达利 (Optimus精密结构件)" },
+      { symbol: "300115.SZ", name: "长盈精密 (Optimus指尖传感器柔性板)" },
+      { symbol: "601100.SS", name: "恒立液压 (Optimus丝杠/线性驱动)" },
+      { symbol: "601689.SS", name: "拓普集团 (Optimus执行器总成)" },
+      { symbol: "603009.SS", name: "北特科技 (Optimus行星滚柱丝杠)" },
+      { symbol: "603728.SS", name: "鸣志电器 (Optimus灵巧手空心杯电机)" },
+      { symbol: "6324.T", name: "Harmonic Drive 哈默纳科 (谐波减速器龙头)" },
+      { symbol: "688017.SS", name: "绿的谐波 (Optimus谐波减速器)" },
     ]
   },
   {
