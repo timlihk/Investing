@@ -109,6 +109,7 @@ ZH_NAMES = {
  "BAK": "Braskem 巴西石化",
  "2737.T": "Tomen Devices 东棉器件",
  "SPCX": "SpaceX 太空探索",
+ "3162.TWO": "精確",
  "SNG.DE": "Singulus Technologies (SpaceX HJT光伏设备)",
  "AADX": "Applied Aerospace & Defense (SpaceX贮箱/结构)",
  "FTC.L": "Filtronic (SpaceX地面站GaN射频功放)",

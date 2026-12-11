@@ -243,6 +243,7 @@ window.WATCHLIST_THEMES = [
       { symbol: "2313.TW", name: "Compeq 金像电" },
       { symbol: "2392.TW", name: "Foxconn Interconnect 鸿海互连" },
       { symbol: "300433.SZ", name: "Lens Technology 蓝思科技" },
+      { symbol: "3162.TWO", name: "精確" },
       { symbol: "3305.TW", name: "昇貿科技 (Starlink焊料)" },
       { symbol: "347700.KQ", name: "Sphere Corp (SpaceX高温合金)" },
       { symbol: "3491.TWO", name: "UMT 昇達科 (Starlink微波组件)" },
@@ -475,7 +476,6 @@ window.WATCHLIST_THEMES = [
       { symbol: "EDU.AX", name: "EDU Holdings" },
       { symbol: "ELAL.TA", name: "El Al 以色列航空" },
       { symbol: "GIVN.SW", name: "奇华顿" },
-      { symbol: "ROKU", name: "Roku" },
     ]
   },
   {
