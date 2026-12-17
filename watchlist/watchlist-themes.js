@@ -242,6 +242,7 @@ window.WATCHLIST_THEMES = [
       { symbol: "2301.TW", name: "Lite-On 光宝科技" },
       { symbol: "2313.TW", name: "Compeq 金像电" },
       { symbol: "2392.TW", name: "Foxconn Interconnect 鸿海互连" },
+      { symbol: "272290.KQ", name: "INNOX 尖端材料 (SpaceX EMI胶带)" },
       { symbol: "300433.SZ", name: "Lens Technology 蓝思科技" },
       { symbol: "3162.TWO", name: "精確" },
       { symbol: "3305.TW", name: "昇貿科技 (Starlink焊料)" },
