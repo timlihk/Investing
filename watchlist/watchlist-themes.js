@@ -258,6 +258,7 @@ window.WATCHLIST_THEMES = [
       { symbol: "8027.TWO", name: "E&R Engineering" },
       { symbol: "AADX", name: "Applied Aerospace & Defense (SpaceX贮箱/结构)" },
       { symbol: "FTC.L", name: "Filtronic (SpaceX地面站GaN射频功放)" },
+      { symbol: "INOXINDIA.NS", name: "INOX India（低温装备）" },
       { symbol: "SNG.DE", name: "Singulus Technologies (SpaceX HJT光伏设备)" },
     ]
   },
