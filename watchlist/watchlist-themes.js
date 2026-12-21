@@ -448,6 +448,7 @@ window.WATCHLIST_THEMES = [
       { symbol: "601689.SS", name: "拓普集团 (Optimus执行器总成)" },
       { symbol: "603009.SS", name: "北特科技 (Optimus行星滚柱丝杠)" },
       { symbol: "603728.SS", name: "鸣志电器 (Optimus灵巧手空心杯电机)" },
+      { symbol: "6145.T", name: "NITTOKU 日特（绕线设备）" },
       { symbol: "6324.T", name: "Harmonic Drive 哈默纳科 (谐波减速器龙头)" },
       { symbol: "688017.SS", name: "绿的谐波 (Optimus谐波减速器)" },
     ]
