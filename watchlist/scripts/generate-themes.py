@@ -109,6 +109,7 @@ ZH_NAMES = {
  "BAK": "Braskem 巴西石化",
  "2737.T": "Tomen Devices 东棉器件",
  "SPCX": "SpaceX 太空探索",
+ "FTAI": "FTAI 航空",
  "6145.T": "NITTOKU 日特（绕线设备）",
  "INOXINDIA.NS": "INOX India（低温装备）",
  "272290.KQ": "INNOX 尖端材料 (SpaceX EMI胶带)",

@@ -257,6 +257,7 @@ window.WATCHLIST_THEMES = [
       { symbol: "688772.SS", name: "珠海冠宇 (Starlink终端电池)" },
       { symbol: "8027.TWO", name: "E&R Engineering" },
       { symbol: "AADX", name: "Applied Aerospace & Defense (SpaceX贮箱/结构)" },
+      { symbol: "FTAI", name: "FTAI 航空" },
       { symbol: "FTC.L", name: "Filtronic (SpaceX地面站GaN射频功放)" },
       { symbol: "INOXINDIA.NS", name: "INOX India（低温装备）" },
       { symbol: "SNG.DE", name: "Singulus Technologies (SpaceX HJT光伏设备)" },
